@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "euvd-watch"
+version = "0.0.1"
+description = "Open-source software supply-chain vulnerability watch and EU Cyber Resilience Act reporting toolkit, built on ENISA's European Vulnerability Database (EUVD)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "EUPL-1.2"
+authors = [{ name = "Cezar Vasilescu", email = "cezar.alexandru.vasilescu@gmail.com" }]
+keywords = ["sbom", "vex", "cra", "euvd", "enisa", "vulnerability", "supply-chain", "cyber-resilience-act"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+]
+dependencies = [
+  "httpx>=0.27",
+  "typer>=0.12",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+euvd-watch = "euvd_watch.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/caisarus/euvd-watch"
+Repository = "https://github.com/caisarus/euvd-watch"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/euvd_watch"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
