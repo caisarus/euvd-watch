@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from euvd_watch.errors import SbomError, UnknownSbomFormat  # noqa: F401  (re-exported for back-compat)
+
 
 @dataclass
 class Component:

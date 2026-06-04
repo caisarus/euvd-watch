@@ -28,7 +28,7 @@ class EuvdClient:
 
         Note: parameter names follow the EUVD beta API and may change.
         """
-        params: dict[str, object] = {"page": page, "size": size}
+        params: dict[str, str | int] = {"page": page, "size": size}
         if text is not None:
             params["text"] = text
         if exploited is not None:
