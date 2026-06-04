@@ -15,3 +15,5 @@ venv/
 # euvd-watch local data
 .euvd-watch/
 *.cdx.json.cache
+# git worktrees
+.worktrees/
