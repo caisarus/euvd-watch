@@ -58,6 +58,8 @@ Fiecare pas are un fișier `plans/NN-*.md` cu detaliul executabil. Bifează aici
 
 - [x] **Pas 1 — Foundations** → `plans/01-foundations.md`
   `config.py`, `errors.py`, `logging.py` (+ teste). Prerechizita pentru tot ce urmează.
+- [ ] **Pas 1.5 — M1: SBOM ingest + normalize** → `plans/01b-m1-sbom.md`
+  Parsare CycloneDX/SPDX JSON → model pydantic; gate hibrid „both must agree"; normalizare PURL/CPE; wire `scan`.
 - [ ] **Pas 2 — M2: EUVD client + matching** → `plans/02-m2-euvd-matching.md`
   Model `EuvdVulnerability`; client cu retry/backoff + cache pe disc + degradare grațioasă; `VulnerabilitySource`
   abstract; motor de matching PURL→CPE→heuristic cu scor de încredere; wire `match` în CLI. Test de integrare `@network`.
