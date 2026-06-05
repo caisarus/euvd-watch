@@ -24,9 +24,34 @@ def version() -> None:
 
 
 @app.command()
-def scan(sbom: str = typer.Argument(..., help="Path to a CycloneDX or SPDX SBOM")) -> None:
-    """[M1] Ingest and normalize an SBOM into the internal component model."""
-    typer.echo(f"[M1] scan: {sbom}  (not implemented yet)")
+def scan(
+    sbom: str = typer.Argument(..., help="Path to a CycloneDX or SPDX JSON SBOM"),
+    json_output: bool = typer.Option(False, "--json", help="Emit the normalized SBOM as JSON"),
+) -> None:
+    """[M1] Ingest, validate, and normalize an SBOM into the internal component model."""
+    from euvd_watch.errors import EuvdWatchError
+    from euvd_watch.sbom import ingest
+
+    try:
+        result = ingest.load(sbom)
+    except FileNotFoundError:
+        typer.echo(f"error: file not found: {sbom}", err=True)
+        raise typer.Exit(2)
+    except EuvdWatchError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(2)
+
+    if json_output:
+        typer.echo(result.model_dump_json(indent=2))
+        return
+
+    n = len(result.components)
+    with_purl = sum(1 for c in result.components if c.package_identity is not None)
+    with_cpe = sum(1 for c in result.components if c.cpe_identity is not None)
+    typer.echo(
+        f"Parsed {result.format} {result.spec_version or '?'}: "
+        f"{n} components ({with_purl} with purl, {with_cpe} with cpe)"
+    )
 
 
 @app.command()

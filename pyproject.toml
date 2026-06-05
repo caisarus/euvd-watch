@@ -21,6 +21,9 @@ dependencies = [
   "typer>=0.12",
   "pydantic>=2.7",
   "pydantic-settings>=2.0",
+  "cyclonedx-python-lib[validation]>=7",
+  "spdx-tools>=0.8",
+  "packageurl-python>=0.13",
 ]
 
 [project.optional-dependencies]
@@ -43,3 +46,10 @@ target-version = "py310"
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+
+[[tool.mypy.overrides]]
+module = ["cyclonedx", "cyclonedx.*", "spdx_tools", "spdx_tools.*", "packageurl", "packageurl.*"]
+ignore_missing_imports = true

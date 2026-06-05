@@ -18,8 +18,8 @@ notificarea CRA Articolul 14 și pornește ceasul de 24h**, cu un jurnal de audi
 Golul pe care îl umple: SBOM-generation și scanning (Syft, Trivy, OSV) sunt mature, dar **nimic open
 nu e construit pe EUVD** și nimic nu leagă statusul „exploatat" de workflow-ul real de raportare CRA.
 
-**Stare curentă:** schelet + Foundations (config + erori + logging) gata. M1 (ingestie SBOM + `scan`)
-e încă schelet — `sbom.load()` ridică `NotImplementedError`, comenzile CLI printează „not implemented yet".
+**Stare curentă:** Foundations ✅ + M1 ✅. `sbom.load()` parsează CycloneDX/SPDX JSON, aplică gateul
+hibrid de acord, normalizează PURL/CPE. CLI `scan` funcționează (ieșire umană + `--json`). Urmează M2.
 
 ---
 
@@ -28,7 +28,7 @@ e încă schelet — `sbom.load()` ridică `NotImplementedError`, comenzile CLI 
 | Modul | Milestone | Responsabilitate |
 |---|---|---|
 | `euvd_watch.config` / `errors` / `logging` | Foundations ✅ | Configurare, ierarhie de erori, logging structurat |
-| `euvd_watch.sbom` | M1 (schelet) | Parsare CycloneDX/SPDX → model comun; normalizare PURL/CPE |
+| `euvd_watch.sbom` | M1 ✅ | Parsare CycloneDX/SPDX → model comun; normalizare PURL/CPE |
 | `euvd_watch.euvd` | M2 | Client EUVD (retry+cache) + motor de matching multi-strategie |
 | `euvd_watch.vex` | M3 | Generare automată OpenVEX (conservatoare) |
 | `euvd_watch.cra` | M4 | Trigger + draft notificare Art. 14 + ceas 24/72h/14z + audit log |
@@ -58,7 +58,7 @@ Fiecare pas are un fișier `plans/NN-*.md` cu detaliul executabil. Bifează aici
 
 - [x] **Pas 1 — Foundations** → `plans/01-foundations.md`
   `config.py`, `errors.py`, `logging.py` (+ teste). Prerechizita pentru tot ce urmează.
-- [ ] **Pas 1.5 — M1: SBOM ingest + normalize** → `plans/01b-m1-sbom.md`
+- [x] **Pas 1.5 — M1: SBOM ingest + normalize** → `plans/01b-m1-sbom.md`
   Parsare CycloneDX/SPDX JSON → model pydantic; gate hibrid „both must agree"; normalizare PURL/CPE; wire `scan`.
 - [ ] **Pas 2 — M2: EUVD client + matching** → `plans/02-m2-euvd-matching.md`
   Model `EuvdVulnerability`; client cu retry/backoff + cache pe disc + degradare grațioasă; `VulnerabilitySource`
